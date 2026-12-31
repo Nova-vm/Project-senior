@@ -102,8 +102,9 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
 - Fixed: Kinder Joy egg stray triangle (zigzag clip-paths); Chapter 3 now responds to a tap anywhere in the sky (shooting star, ripple, in-scene wish toast, counter).
 - Fixed: Chapter 8 was hidden because its HTML comment was never closed. It is visible now.
 - Tap cues: every tappable scene has a glowing pill hint ("Tap ..."); Chapter 1 chair and Chapter 3 sky also show a pulsing finger that disappears after the first tap.
-- MUSIC (new). Everything is controlled by `music/songs.js` (global `SONGS_CONFIG`), with the mp3 files in the same `music/` folder.
-  - `skyTap.file`: background song that starts on the first Chapter 3 sky tap (a user gesture, so iPhone allows it). `volume`, `loop` configurable. Empty file name = no background song. A round floating button (bottom right) pauses or resumes it.
-  - `herSongs[]`: list of `{file, title, artist, note}`. Builds the "Her Songs" section (id `songs`, nav note icon) with play/pause cards and a progress bar. Empty list = the section and its nav link are removed automatically. When one finishes, the next plays. Playing a card pauses the background song, and a missing file shows "This song file is not uploaded yet."
-  - To change songs the owner only edits `music/songs.js` and uploads mp3 files to `music/` (exact file name match). No change to index.html needed.
+- MUSIC. Controlled by `music/songs.js` (global `SONGS_CONFIG`); mp3 files live in the same `music/` folder.
+  - `manali`: song that starts when she taps the chair in Chapter 1. `sky`: song that starts when she taps the sky in Chapter 3. Each has `file`, `volume`, `loop`. Empty file = no song for that section.
+  - Only one song plays at a time: starting one section's song pauses the other; playing a card in "Her Songs" pauses the background song. A round floating button (bottom right) pauses/resumes the background song.
+  - `herSongs[]`: `{file,title,artist,note}` builds the "Her Songs" section (id `songs`, nav note icon). Empty list = the section and its nav link are removed. Next song auto-plays; missing file shows "This song file is not uploaded yet."
+  - Songs only start after a tap (iPhone rule). Owner edits only `music/songs.js` and uploads mp3 files; no change to index.html needed.
 - Still open: real favourite flower; optional doctor "Rx prescription" chapter from index_v1.html; real iPhone check of audio.

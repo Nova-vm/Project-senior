@@ -485,7 +485,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
       <circle cx="330" cy="0" r="2" style="animation-delay:3s"/><circle cx="375" cy="0" r="1.5" style="animation-delay:.2s"/>
     </g>
   </svg></div>
-  <p class="hint">Tap the empty seat</p>
+  <p class="hint" id="manaliHint">Tap the empty seat</p>
   <p class="say" id="manaliSay" aria-live="polite">One seat, kept warm. Reserved for a certain doctor.</p>
 
   <div class="card">
@@ -926,31 +926,38 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   var CFG = window.SONGS_CONFIG || {};
   var MUSIC_DIR = CFG.folder || "music/";
   function songUrl(f){ return MUSIC_DIR + encodeURI(f); }
-  var skyCfg = (CFG.skyTap && CFG.skyTap.file) ? CFG.skyTap : null;
   var songs = (CFG.herSongs instanceof Array) ? CFG.herSongs.filter(function(x){ return x && x.file; }) : [];
-  var musicBtn = $("#musicBtn"), skyAudio = null, skyOn = false, skyStarted = false;
+  var musicBtn = $("#musicBtn"), bg = {}, curBg = null;
   var herAudio = null, herIdx = -1, songEls = [];
 
+  function bgCfg(k){ var c = CFG[k]; return (c && c.file) ? c : null; }
   function setMusicBtn(){
-    musicBtn.classList.toggle("playing", skyOn);
-    musicBtn.setAttribute("aria-pressed", skyOn ? "true" : "false");
-    musicBtn.setAttribute("aria-label", skyOn ? "Pause background song" : "Play background song");
+    var on = !!(curBg && bg[curBg] && !bg[curBg].paused);
+    musicBtn.classList.toggle("playing", on);
+    musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    musicBtn.setAttribute("aria-label", on ? "Pause background song" : "Play background song");
   }
-  function playSky(){
-    if(!skyCfg) return;
-    if(!skyAudio){
-      skyAudio = new Audio(); skyAudio.src = songUrl(skyCfg.file);
-      skyAudio.loop = skyCfg.loop !== false;
-      skyAudio.volume = (typeof skyCfg.volume === "number") ? skyCfg.volume : 0.6;
-      skyAudio.addEventListener("error", function(){ skyOn = false; setMusicBtn(); musicBtn.hidden = true; });
+  function pauseBg(){ if(curBg && bg[curBg]) bg[curBg].pause(); setMusicBtn(); }
+  function pauseHer(){ if(herAudio && !herAudio.paused) herAudio.pause(); }
+  function playBg(k){
+    var c = bgCfg(k); if(!c) return;
+    if(curBg && curBg !== k && bg[curBg]) bg[curBg].pause();
+    pauseHer();
+    if(!bg[k]){
+      var a = new Audio(); a.src = songUrl(c.file); a.loop = c.loop !== false;
+      a.volume = (typeof c.volume === "number") ? c.volume : 0.6;
+      a.addEventListener("pause", setMusicBtn); a.addEventListener("play", setMusicBtn);
+      a.addEventListener("error", function(){ if(curBg === k){ musicBtn.hidden = true; } });
+      bg[k] = a;
     }
-    if(herAudio && !herAudio.paused) herAudio.pause();
-    var pr = skyAudio.play(); if(pr && pr.catch) pr.catch(function(){ skyOn = false; setMusicBtn(); });
-    skyOn = true; musicBtn.hidden = false; setMusicBtn();
+    curBg = k; musicBtn.hidden = false;
+    var pr = bg[k].play(); if(pr && pr.catch) pr.catch(function(){ setMusicBtn(); });
+    setMusicBtn();
   }
-  function pauseSky(){ if(skyAudio) skyAudio.pause(); skyOn = false; setMusicBtn(); }
-  musicBtn.addEventListener("click", function(){ if(skyOn) pauseSky(); else playSky(); });
-  function startSkyOnce(){ if(skyCfg && !skyStarted){ skyStarted = true; playSky(); return true; } return false; }
+  musicBtn.addEventListener("click", function(){
+    if(curBg && bg[curBg] && !bg[curBg].paused) pauseBg(); else if(curBg) playBg(curBg);
+  });
+  function sectionTap(k){ if(bgCfg(k) && curBg !== k){ playBg(k); return true; } return false; }
 
   var hasSongs = songs.length > 0;
   if(!hasSongs){
@@ -1001,10 +1008,10 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
       });
     }
     if(i === herIdx){
-      if(herAudio.paused){ if(skyOn) pauseSky(); herAudio.play(); } else herAudio.pause();
+      if(herAudio.paused){ pauseBg(); herAudio.play(); } else herAudio.pause();
       return;
     }
-    if(skyOn) pauseSky();
+    pauseBg();
     herIdx = i;
     herAudio.src = songUrl(songs[i].file);
     var pr = herAudio.play(); if(pr && pr.catch) pr.catch(function(){});
@@ -1065,6 +1072,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 1500);
   }
   function manaliToggle(evt){
+    if(sectionTap("manali")) $("#manaliHint").textContent = "Music is on. The round button (bottom right) pauses it.";
     var mc = $("#manaliCue"); if(mc) mc.classList.add("gone");
     man.classList.remove("bump"); void man.getBoundingClientRect(); man.classList.add("bump");
     if(manIdx === 0) man.classList.add("lit");
@@ -1118,7 +1126,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     if(starRef){ starRef.el.setAttribute("r", starRef.r*2.6); setTimeout(function(){ starRef.el.setAttribute("r", starRef.r); },900); }
     wishes++;
     var rc = $("#roofCue"); if(rc) rc.classList.add("gone");
-    if(startSkyOnce()) $("#roofHint").textContent = "Music is on. The round button (bottom right) pauses it.";
+    if(sectionTap("sky")) $("#roofHint").textContent = "Music is on. The round button (bottom right) pauses it.";
     else if(wishes === 2) $("#roofHint").textContent = "Keep tapping. Every star has a wish.";
     var line = roofLines[(wishes-1) % roofLines.length];
     roofToast.textContent = line; roofToast.classList.add("on");
