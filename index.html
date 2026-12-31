@@ -180,6 +180,37 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-
   color:var(--white);background:rgba(22,13,41,.82);border:1px solid var(--glass-line);border-radius:14px;padding:9px 12px;opacity:0;transform:translateY(-6px);transition:.35s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .star-dot{filter:drop-shadow(0 0 3px #FFF3D6)}
+
+/* ---------- tap cues ---------- */
+.hint{display:table;margin:-6px auto 16px;padding:7px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);background:rgba(232,197,140,.09);font-size:.84rem;letter-spacing:.05em;opacity:1;animation:hintGlow 2.4s ease-in-out infinite}
+.hint::before{content:"\1F446\00a0"}
+@keyframes hintGlow{0%,100%{box-shadow:0 0 0 rgba(232,197,140,0)}50%{box-shadow:0 0 14px rgba(232,197,140,.45)}}
+.cue{position:absolute;z-index:4;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;transition:opacity .4s}
+.cue.gone{opacity:0}
+.cue::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 14px rgba(232,197,140,.6);animation:cuePulse 1.7s ease-out infinite}
+.cue::after{content:"\1F446";position:absolute;left:50%;top:50%;font-size:26px;line-height:1;animation:cueTap 1.7s ease-in-out infinite}
+@keyframes cuePulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes cueTap{0%,100%{transform:translate(-30%,0)}50%{transform:translate(-30%,-12px)}}
+
+/* ---------- music ---------- */
+#musicBtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(22,13,41,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:1.3rem;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#musicBtn[hidden]{display:none}
+#musicBtn:not(.playing){opacity:.65}
+#musicBtn:not(.playing)::after{content:"";position:absolute;width:26px;height:2px;background:var(--gold);transform:rotate(-45deg)}
+#musicBtn.playing{animation:hintGlow 2.2s ease-in-out infinite}
+.songs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.song{border-radius:20px;border:1px solid var(--glass-line);background:var(--glass);padding:14px 16px;transition:.3s}
+.song.playing{border-color:var(--gold);background:rgba(232,197,140,.1)}
+.song-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:var(--white);min-height:48px}
+.song-play{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:var(--midnight);background:linear-gradient(135deg,var(--gold),var(--blush))}
+.song-meta{display:block;min-width:0}
+.song-title{display:block;font-family:var(--serif);font-size:1.15rem;line-height:1.25}
+.song-artist{display:block;font-size:.8rem;letter-spacing:.06em;color:var(--blush);margin-top:2px}
+.song-note{margin:10px 0 0;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1rem}
+.song-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
+.song-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blush))}
+.song-err{margin:8px 0 0;font-size:.8rem;color:var(--rose)}
 /* ---------- ch4 alarm ---------- */
 .alarm{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px;border:1px solid var(--glass-line);background:rgba(0,0,0,.2);margin-bottom:20px}
 .clock{width:170px;height:170px}
@@ -383,8 +414,9 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   <a href="#c6" data-i="5" aria-label="Chapter 6">6</a>
   <a href="#c7" data-i="6" aria-label="Chapter 7">7</a>
   <a href="#garden" data-i="7" aria-label="Her flowers">&#10048;</a>
-  <a href="#c8" data-i="8" aria-label="Chapter 8">8</a>
-  <a href="#final" data-i="9" aria-label="Final surprise">&#10022;</a>
+  <a href="#songs" data-i="8" aria-label="Her songs">&#9835;</a>
+  <a href="#c8" data-i="9" aria-label="Chapter 8">8</a>
+  <a href="#final" data-i="10" aria-label="Final surprise">&#10022;</a>
 </nav>
 
 <main id="top">
@@ -395,7 +427,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>Chapter 01</p>
   <h2>The Trip That Never Happened</h2>
 
-  <svg id="manali" class="scene" viewBox="0 0 400 230" role="button" tabindex="0" aria-label="Manali scene with an empty camp chair kept for Mansi. Tap to see what happens.">
+  <div class="sbox"><div class="cue" id="manaliCue" style="left:66%;top:68%"></div><svg id="manali" class="scene" viewBox="0 0 400 230" role="button" tabindex="0" aria-label="Manali scene with an empty camp chair kept for Mansi. Tap to see what happens.">
     <defs>
       <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160D29"/><stop offset=".6" stop-color="#4a2670"/><stop offset="1" stop-color="#E99ABF"/></linearGradient>
     </defs>
@@ -452,7 +484,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
       <circle cx="230" cy="0" r="1.8" style="animation-delay:2.4s"/><circle cx="280" cy="0" r="1.4" style="animation-delay:1.2s"/>
       <circle cx="330" cy="0" r="2" style="animation-delay:3s"/><circle cx="375" cy="0" r="1.5" style="animation-delay:.2s"/>
     </g>
-  </svg>
+  </svg></div>
   <p class="hint">Tap the empty seat</p>
   <p class="say" id="manaliSay" aria-live="polite">One seat, kept warm. Reserved for a certain doctor.</p>
 
@@ -503,7 +535,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>Chapter 03</p>
   <h2>The Rooftop, the Cold &amp; Your Endless Talks</h2>
 
-  <div class="sbox"><div class="toast" id="roofToast" aria-live="polite"></div><svg id="roof" class="scene" viewBox="0 0 400 230" role="button" tabindex="0" aria-label="A rooftop under a sky of stars. Tap the sky to make a wish.">
+  <div class="sbox"><div class="cue" id="roofCue" style="left:50%;top:13%"></div><div class="toast" id="roofToast" aria-live="polite"></div><svg id="roof" class="scene" viewBox="0 0 400 230" role="button" tabindex="0" aria-label="A rooftop under a sky of stars. Tap the sky to make a wish.">
     <defs><linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0719"/><stop offset="1" stop-color="#3a1d57"/></linearGradient></defs>
     <rect width="400" height="230" fill="url(#rSky)"/>
     <circle cx="70" cy="46" r="16" fill="#FFF3D6"/><circle cx="80" cy="40" r="14" fill="#1a0f2e"/>
@@ -708,6 +740,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     <p>Some people get bouquets. You get a small garden that only blooms when someone taps it, which is basically the same thing.</p>
     <p class="quiet">Go on, Mansi. Wake them up.</p>
   </div>
+  <p class="hint" style="margin-top:0">Tap a bud to wake it up</p>
   <p class="gcount" id="gcount" aria-live="polite">0 of 7 bloomed</p>
   <div class="garden" id="gardenBox">
     <div class="beds" id="beds"></div>
@@ -719,7 +752,20 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
 </div>
 </section>
 
-<!-- ========== CHAPTER 8 ==========
+<!-- ========== HER SONGS ========== -->
+<section class="chapter" id="songs">
+<div class="wrap fade">
+  <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>Interlude</p>
+  <h2>Her Songs</h2>
+  <div class="card" style="margin-bottom:18px">
+    <p>Every playlist tells on its owner. This one is Mansi&rsquo;s.</p>
+    <p class="quiet">Tap a song to play it. Tap again to pause.</p>
+  </div>
+  <ul class="songs" id="songList"></ul>
+</div>
+</section>
+
+<!-- ========== CHAPTER 8 ========== -->
 <section class="chapter" id="c8">
 <div class="wrap fade">
   <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>Chapter 08</p>
@@ -788,8 +834,11 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
 
 </main>
 
+<button id="musicBtn" type="button" hidden aria-pressed="false" aria-label="Pause background song">&#9834;</button>
+
 <footer>2027 &#10022;</footer>
 
+<script src="music/songs.js"></script>
 <script>
 (function(){
   "use strict";
@@ -873,9 +922,98 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     items.forEach(function(e){ io.observe(e); });
   }
 
+  /* ----- music: everything is configured in music/songs.js ----- */
+  var CFG = window.SONGS_CONFIG || {};
+  var MUSIC_DIR = CFG.folder || "music/";
+  function songUrl(f){ return MUSIC_DIR + encodeURI(f); }
+  var skyCfg = (CFG.skyTap && CFG.skyTap.file) ? CFG.skyTap : null;
+  var songs = (CFG.herSongs instanceof Array) ? CFG.herSongs.filter(function(x){ return x && x.file; }) : [];
+  var musicBtn = $("#musicBtn"), skyAudio = null, skyOn = false, skyStarted = false;
+  var herAudio = null, herIdx = -1, songEls = [];
+
+  function setMusicBtn(){
+    musicBtn.classList.toggle("playing", skyOn);
+    musicBtn.setAttribute("aria-pressed", skyOn ? "true" : "false");
+    musicBtn.setAttribute("aria-label", skyOn ? "Pause background song" : "Play background song");
+  }
+  function playSky(){
+    if(!skyCfg) return;
+    if(!skyAudio){
+      skyAudio = new Audio(); skyAudio.src = songUrl(skyCfg.file);
+      skyAudio.loop = skyCfg.loop !== false;
+      skyAudio.volume = (typeof skyCfg.volume === "number") ? skyCfg.volume : 0.6;
+      skyAudio.addEventListener("error", function(){ skyOn = false; setMusicBtn(); musicBtn.hidden = true; });
+    }
+    if(herAudio && !herAudio.paused) herAudio.pause();
+    var pr = skyAudio.play(); if(pr && pr.catch) pr.catch(function(){ skyOn = false; setMusicBtn(); });
+    skyOn = true; musicBtn.hidden = false; setMusicBtn();
+  }
+  function pauseSky(){ if(skyAudio) skyAudio.pause(); skyOn = false; setMusicBtn(); }
+  musicBtn.addEventListener("click", function(){ if(skyOn) pauseSky(); else playSky(); });
+  function startSkyOnce(){ if(skyCfg && !skyStarted){ skyStarted = true; playSky(); return true; } return false; }
+
+  var hasSongs = songs.length > 0;
+  if(!hasSongs){
+    var sec = $("#songs"); if(sec) sec.parentNode.removeChild(sec);
+    var sl = $("#nav a[href='#songs']"); if(sl) sl.parentNode.removeChild(sl);
+  } else {
+    var list = $("#songList");
+    songs.forEach(function(sg, i){
+      var li = document.createElement("li"); li.className = "song";
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "song-btn";
+      btn.setAttribute("aria-label", "Play " + (sg.title || "song"));
+      var pl = document.createElement("span"); pl.className = "song-play"; pl.textContent = "\u25B6";
+      var meta = document.createElement("span"); meta.className = "song-meta";
+      var t = document.createElement("span"); t.className = "song-title"; t.textContent = sg.title || sg.file;
+      meta.appendChild(t);
+      if(sg.artist){ var ar = document.createElement("span"); ar.className = "song-artist"; ar.textContent = sg.artist; meta.appendChild(ar); }
+      btn.appendChild(pl); btn.appendChild(meta); li.appendChild(btn);
+      if(sg.note){ var nt = document.createElement("p"); nt.className = "song-note"; nt.textContent = sg.note; li.appendChild(nt); }
+      var bar = document.createElement("div"); bar.className = "song-bar"; var fill = document.createElement("i"); bar.appendChild(fill); li.appendChild(bar);
+      list.appendChild(li);
+      songEls.push({li:li, btn:btn, pl:pl, fill:fill});
+      btn.addEventListener("click", function(){ toggleHer(i); });
+    });
+  }
+  function paintHer(){
+    songEls.forEach(function(e, i){
+      var on = (i === herIdx && herAudio && !herAudio.paused);
+      e.li.classList.toggle("playing", on);
+      e.pl.textContent = on ? "\u275A\u275A" : "\u25B6";
+      if(i !== herIdx) e.fill.style.width = "0";
+    });
+  }
+  function toggleHer(i){
+    var e = songEls[i];
+    var old = e.li.querySelector(".song-err"); if(old) old.parentNode.removeChild(old);
+    if(!herAudio){
+      herAudio = new Audio();
+      herAudio.addEventListener("pause", paintHer);
+      herAudio.addEventListener("play", paintHer);
+      herAudio.addEventListener("timeupdate", function(){
+        if(herIdx >= 0 && herAudio.duration) songEls[herIdx].fill.style.width = (herAudio.currentTime / herAudio.duration * 100) + "%";
+      });
+      herAudio.addEventListener("ended", function(){ if(herIdx + 1 < songs.length) toggleHer(herIdx + 1); else { herIdx = -1; paintHer(); } });
+      herAudio.addEventListener("error", function(){
+        if(herIdx < 0) return;
+        var er = document.createElement("p"); er.className = "song-err"; er.textContent = "This song file is not uploaded yet.";
+        songEls[herIdx].li.appendChild(er); herIdx = -1; paintHer();
+      });
+    }
+    if(i === herIdx){
+      if(herAudio.paused){ if(skyOn) pauseSky(); herAudio.play(); } else herAudio.pause();
+      return;
+    }
+    if(skyOn) pauseSky();
+    herIdx = i;
+    herAudio.src = songUrl(songs[i].file);
+    var pr = herAudio.play(); if(pr && pr.catch) pr.catch(function(){});
+    paintHer();
+  }
+
   /* ----- navigation ----- */
   var navLinks = $$("#nav a");
-  var ids = ["c1","c2","c3","c4","c5","c6","c7","garden","c8","final"];
+  var ids = ["c1","c2","c3","c4","c5","c6","c7","garden"].concat(hasSongs ? ["songs"] : [], ["c8","final"]);
   navLinks.forEach(function(a){
     a.addEventListener("click", function(ev){
       ev.preventDefault();
@@ -927,6 +1065,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 1500);
   }
   function manaliToggle(evt){
+    var mc = $("#manaliCue"); if(mc) mc.classList.add("gone");
     man.classList.remove("bump"); void man.getBoundingClientRect(); man.classList.add("bump");
     if(manIdx === 0) man.classList.add("lit");
     if(manIdx === 3) man.classList.add("snowy");
@@ -978,6 +1117,9 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); },1200);
     if(starRef){ starRef.el.setAttribute("r", starRef.r*2.6); setTimeout(function(){ starRef.el.setAttribute("r", starRef.r); },900); }
     wishes++;
+    var rc = $("#roofCue"); if(rc) rc.classList.add("gone");
+    if(startSkyOnce()) $("#roofHint").textContent = "Music is on. The round button (bottom right) pauses it.";
+    else if(wishes === 2) $("#roofHint").textContent = "Keep tapping. Every star has a wish.";
     var line = roofLines[(wishes-1) % roofLines.length];
     roofToast.textContent = line; roofToast.classList.add("on");
     clearTimeout(toastT); toastT = setTimeout(function(){ roofToast.classList.remove("on"); }, 3200);
