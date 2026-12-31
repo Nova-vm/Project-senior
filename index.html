@@ -174,6 +174,12 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-
 @keyframes ripple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(5)}}
 @keyframes shoot{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(-160px,90px)}}
 
+.sbox{position:relative;margin-bottom:20px}
+.sbox .scene{margin-bottom:0;-webkit-user-select:none;user-select:none}
+.toast{position:absolute;left:10px;right:10px;top:12px;z-index:3;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.35;
+  color:var(--white);background:rgba(22,13,41,.82);border:1px solid var(--glass-line);border-radius:14px;padding:9px 12px;opacity:0;transform:translateY(-6px);transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.star-dot{filter:drop-shadow(0 0 3px #FFF3D6)}
 /* ---------- ch4 alarm ---------- */
 .alarm{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px;border:1px solid var(--glass-line);background:rgba(0,0,0,.2);margin-bottom:20px}
 .clock{width:170px;height:170px}
@@ -497,7 +503,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   <p class="eyebrow"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>Chapter 03</p>
   <h2>The Rooftop, the Cold &amp; Your Endless Talks</h2>
 
-  <svg id="roof" class="scene" viewBox="0 0 400 230" role="img" aria-label="A rooftop under a sky of twinkling stars. Tap a star.">
+  <div class="sbox"><div class="toast" id="roofToast" aria-live="polite"></div><svg id="roof" class="scene" viewBox="0 0 400 230" role="button" tabindex="0" aria-label="A rooftop under a sky of stars. Tap the sky to make a wish.">
     <defs><linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0719"/><stop offset="1" stop-color="#3a1d57"/></linearGradient></defs>
     <rect width="400" height="230" fill="url(#rSky)"/>
     <circle cx="70" cy="46" r="16" fill="#FFF3D6"/><circle cx="80" cy="40" r="14" fill="#1a0f2e"/>
@@ -515,9 +521,9 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     <path d="M186 214 Q200 196 214 214Z" fill="#F5C4D8"/>
     <rect x="203" y="194" width="9" height="14" rx="2" fill="#E8C58C"/>
     <rect x="204.500" y="196" width="6" height="10" rx="1" fill="#FFF3D6"/>
-  </svg>
-  <p class="hint">Tap a star</p>
-  <p class="say" id="roofSay" aria-live="polite">Twelve stars up there. Each one has a thing to say.</p>
+  </svg></div>
+  <p class="hint" id="roofHint">Tap anywhere in the sky to make a wish</p>
+  <p class="say" id="roofSay" aria-live="polite">0 wishes made. The sky is listening.</p>
 
   <ul class="pills" aria-label="Memories">
     <li>The rooftop</li><li>The cold</li><li>Talking for ages</li><li>Listening happily</li><li>Falling asleep</li>
@@ -949,28 +955,48 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   var starsG = $("#stars"), shooter = $("#shooter"), shooterPos = $("#shooterPos"), ripples = $("#ripples"), roofSay = $("#roofSay"), roofIdx = 0;
   var roofLines = ["A wish for fewer cold nights. Warmer conversations only.","That one is for the story you were in the middle of.","This star heard you say \u2018one more thing\u2019 for the third time.","Somebody fell asleep right here. Peacefully, as officially stated.","Wish made: more rooftop talks, less weather.","That one twinkled because you laughed.","Still listening. Always.","A star for the topic you changed mid-sentence.","This one stays up late, just like you.","Even the stars lean in when you talk.","One more story? The sky is not going anywhere.","Last one. Make a wish, Mansi."];
   var starPts = [[30,24,1.6],[110,34,1.2],[150,70,1.8],[200,28,1.4],[240,64,1.2],[290,22,1.8],[330,58,1.4],[370,30,1.2],[260,100,1.4],[120,100,1.2],[20,90,1.4],[350,100,1.6]];
+  var roofSvg = $("#roof"), roofToast = $("#roofToast"), wishes = 0, toastT = null;
+  var starEls = [];
   starPts.forEach(function(p,i){
     var c = document.createElementNS(NS,"circle");
-    c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r",p[2]);
+    c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r",p[2]*1.5);
     c.setAttribute("class","star-dot");
     c.style.animationDelay = (i*0.37)+"s";
-    var hit = document.createElementNS(NS,"circle");
-    hit.setAttribute("cx",p[0]); hit.setAttribute("cy",p[1]); hit.setAttribute("r","14");
-    hit.setAttribute("fill","transparent");
-    hit.style.cursor = "pointer";
-    hit.addEventListener("click", function(){
-      shooterPos.setAttribute("transform","translate("+Math.min(p[0]+70,380)+","+Math.max(p[1]-6,10)+")");
-      shooter.classList.remove("go"); void shooter.getBoundingClientRect(); shooter.classList.add("go");
-      var rp = document.createElementNS(NS,"circle");
-      rp.setAttribute("cx",p[0]); rp.setAttribute("cy",p[1]); rp.setAttribute("r","4"); rp.setAttribute("class","ripple");
-      ripples.appendChild(rp);
-      setTimeout(function(){ if(rp.parentNode) rp.parentNode.removeChild(rp); },1200);
-      c.setAttribute("r", p[2]*2.5);
-      setTimeout(function(){ c.setAttribute("r",p[2]); },900);
-      roofSay.textContent = roofLines[roofIdx % roofLines.length]; roofIdx++;
-      chime([988 + (i%4)*110]);
-    });
-    starsG.appendChild(c); starsG.appendChild(hit);
+    starsG.appendChild(c); starEls.push({el:c,x:p[0],y:p[1],r:p[2]*1.5});
+  });
+  function makeWish(x, y, starRef){
+    shooterPos.setAttribute("transform","translate("+Math.min(x+70,380)+","+Math.max(y-6,10)+")");
+    shooter.classList.remove("go"); void shooter.getBoundingClientRect(); shooter.classList.add("go");
+    var rp = document.createElementNS(NS,"circle");
+    rp.setAttribute("cx",x); rp.setAttribute("cy",y); rp.setAttribute("r","5"); rp.setAttribute("class","ripple");
+    ripples.appendChild(rp);
+    setTimeout(function(){ if(rp.parentNode) rp.parentNode.removeChild(rp); },1200);
+    var sp = document.createElementNS(NS,"use");
+    sp.setAttribute("href","#sparkle"); sp.setAttribute("x",x-9); sp.setAttribute("y",y-9); sp.setAttribute("width","18"); sp.setAttribute("height","18");
+    sp.setAttribute("class","ripple"); sp.style.fill="#FFF3D6"; sp.style.stroke="none"; sp.style.color="#FFF3D6";
+    ripples.appendChild(sp);
+    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); },1200);
+    if(starRef){ starRef.el.setAttribute("r", starRef.r*2.6); setTimeout(function(){ starRef.el.setAttribute("r", starRef.r); },900); }
+    wishes++;
+    var line = roofLines[(wishes-1) % roofLines.length];
+    roofToast.textContent = line; roofToast.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ roofToast.classList.remove("on"); }, 3200);
+    roofSay.textContent = wishes+(wishes===1?" wish":" wishes")+" made. The sky is listening.";
+    chime([988 + (wishes%4)*110]);
+  }
+  function svgPoint(evt){
+    var pt = roofSvg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(roofSvg.getScreenCTM().inverse());
+  }
+  roofSvg.addEventListener("click", function(evt){
+    var q = svgPoint(evt), best = null, bd = 28;
+    starEls.forEach(function(st){ var d = Math.hypot(st.x-q.x, st.y-q.y); if(d<bd){ bd = d; best = st; } });
+    if(best){ makeWish(best.x, best.y, best); }
+    else if(q.y < 175){ makeWish(q.x, q.y, null); }
+    else { makeWish(200, 40, null); }
+  });
+  roofSvg.addEventListener("keydown", function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); var st = starEls[Math.floor(Math.random()*starEls.length)]; makeWish(st.x, st.y, st); }
   });
 
   /* ----- chapter 4: alarm ----- */
