@@ -622,8 +622,9 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
       <svg id="egg" viewBox="0 0 200 240" role="button" tabindex="0" aria-label="A chocolate egg. Tap to open the mystery.">
         <defs>
           <linearGradient id="eggG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C4D8"/><stop offset=".55" stop-color="#E99ABF"/><stop offset="1" stop-color="#b9588a"/></linearGradient>
-          <clipPath id="clipTop"><rect x="-40" y="-40" width="280" height="165"/></clipPath>
-          <clipPath id="clipBot"><rect x="-40" y="125" width="280" height="160"/></clipPath>
+          <clipPath id="eggShape"><path d="M100 18C150 18 182 90 182 144 182 196 146 222 100 222 54 222 18 196 18 144 18 90 50 18 100 18Z"/></clipPath>
+          <clipPath id="clipTop"><path d="M-40 125L-30 137L-20 125L-10 137L0 125L10 137L20 125L30 137L40 125L50 137L60 125L70 137L80 125L90 137L100 125L110 137L120 125L130 137L140 125L150 137L160 125L170 137L180 125L190 137L200 125L210 137L220 125L230 137L240 125V-40H-40Z"/></clipPath>
+          <clipPath id="clipBot"><path d="M-40 125L-30 137L-20 125L-10 137L0 125L10 137L20 125L30 137L40 125L50 137L60 125L70 137L80 125L90 137L100 125L110 137L120 125L130 137L140 125L150 137L160 125L170 137L180 125L190 137L200 125L210 137L220 125L230 137L240 125V285H-40Z"/></clipPath>
         </defs>
         <g class="ring-g">
           <g class="ring-spin">
@@ -636,11 +637,11 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
         <g class="top"><g clip-path="url(#clipTop)">
           <path d="M100 18C150 18 182 90 182 144 182 196 146 222 100 222 54 222 18 196 18 144 18 90 50 18 100 18Z" fill="url(#eggG)"/>
           <ellipse cx="68" cy="70" rx="14" ry="26" fill="#fff" opacity=".28" transform="rotate(20 68 70)"/>
-          <path d="M20 112 30 100 40 112 50 100 60 112 70 100 80 112 90 100 100 112 110 100 120 112 130 100 140 112 150 100 160 112 170 100 180 112" fill="none" stroke="#E8C58C" stroke-width="5" stroke-linejoin="round"/>
+          <g clip-path="url(#eggShape)"><path d="M-40 125L-30 137L-20 125L-10 137L0 125L10 137L20 125L30 137L40 125L50 137L60 125L70 137L80 125L90 137L100 125L110 137L120 125L130 137L140 125L150 137L160 125L170 137L180 125L190 137L200 125L210 137L220 125L230 137L240 125" fill="none" stroke="#E8C58C" stroke-width="4" stroke-linejoin="round"/></g>
         </g></g>
         <g class="bot"><g clip-path="url(#clipBot)">
           <path d="M100 18C150 18 182 90 182 144 182 196 146 222 100 222 54 222 18 196 18 144 18 90 50 18 100 18Z" fill="url(#eggG)"/>
-          <path d="M20 128 30 116 40 128 50 116 60 128 70 116 80 128 90 116 100 128 110 116 120 128 130 116 140 128 150 116 160 128 170 116 180 128" fill="none" stroke="#E8C58C" stroke-width="5" stroke-linejoin="round"/>
+          <g clip-path="url(#eggShape)"><path d="M-40 125L-30 137L-20 125L-10 137L0 125L10 137L20 125L30 137L40 125L50 137L60 125L70 137L80 125L90 137L100 125L110 137L120 125L130 137L140 125L150 137L160 125L170 137L180 125L190 137L200 125L210 137L220 125L230 137L240 125" fill="none" stroke="#E8C58C" stroke-width="4" stroke-linejoin="round"/></g>
         </g></g>
       </svg>
     </div>
