@@ -123,3 +123,4 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
 - NOTE: some uploaded file names contain `|` which Windows cannot check out. Use short lowercase names.
 - DONE: Her Songs third slot is now the Atif Aslam version of "Tera Hone Laga" (old remix file replaced, same file name).
 - DONE: Chapter 4 alarm buttons (Ring / Snooze / I'm awake) each float up a small "Good morning" pop-up that fades after ~3.5s. Randomly one of: "Good morning", "Good morning <flower/emoji>", "Good morning, Mansi <flower/emoji>". Emoji pool is in `gmEmoji` in index.html.
+- DONE: alarm pop-up pattern is fixed as "Good morning <random emoji> Mansi". Toy ring in the egg now has a small flower on top instead of the diamond. Her Songs now lists all 5 songs (Mann Mera, Saiyaara, Tera Hone Laga, Tum Se Hi, Teri Meri Prem Kahani). Owner will upload any missing files later; a missing file shows "This song file is not uploaded yet."

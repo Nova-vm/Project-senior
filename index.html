@@ -677,7 +677,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
         <g class="ring-g">
           <g class="ring-spin">
             <ellipse cx="100" cy="132" rx="30" ry="34" fill="none" stroke="url(#gGold)" stroke-width="9"/>
-            <path d="M88 100 100 84 112 100 100 112Z" fill="#E99ABF" stroke="#FFF3D6" stroke-width="2"/>
+            <circle cx="100" cy="98" r="5" fill="#E8C58C"/><g class="ring-bloom"><use href="#flower" x="76" y="72" width="48" height="48"/></g>
           </g>
           <g class="ring-shine" style="color:#FFF3D6"><use href="#sparkle" x="82" y="64" width="22" height="22"/></g>
           <g class="ring-shine" style="color:#E8C58C;animation-delay:.8s"><use href="#sparkle" x="116" y="86" width="14" height="14"/></g>
@@ -1176,10 +1176,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   var gmCount = 0;
   function goodMorning(btn){
     if(gmCount > 5) return;
-    var pick = Math.random(), e = gmEmoji[Math.floor(Math.random()*gmEmoji.length)], t;
-    if(pick < 0.2) t = "Good morning";
-    else if(pick < 0.4) t = "Good morning " + e;
-    else t = "Good morning, Mansi " + e;
+    var e = gmEmoji[Math.floor(Math.random()*gmEmoji.length)], t = "Good morning " + e + " Mansi";
     var ar = alarm.getBoundingClientRect(), br = btn.getBoundingClientRect();
     var x = br.left - ar.left + br.width/2 + (Math.random()*60-30);
     x = Math.max(110, Math.min(ar.width-110, x));

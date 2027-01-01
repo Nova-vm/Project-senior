@@ -23,6 +23,8 @@ window.SONGS_CONFIG = {
   herSongs: [
     { file: "mann-mera.mp3",      title: "Mann Mera",      artist: "From Table No. 21", note: "" },
     { file: "saiyaara.mp3",       title: "Saiyaara",       artist: "From Saiyaara",     note: "" },
-    { file: "tera-hone-laga.mp3", title: "Tera Hone Laga", artist: "Atif Aslam", note: "" }
+    { file: "tera-hone-laga.mp3", title: "Tera Hone Laga", artist: "Atif Aslam", note: "" },
+    { file: "tum-se-hi.mp3", title: "Tum Se Hi", artist: "From Jab We Met", note: "" },
+    { file: "teri-meri-prem-kahani.mp3", title: "Teri Meri Prem Kahani", artist: "From Bodyguard", note: "" }
   ]
 };
