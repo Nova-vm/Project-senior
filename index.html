@@ -849,7 +849,13 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
 
   /* ----- soft chime (needs a user gesture; silently ignored if unsupported) ----- */
   var actx = null;
+  function songPlaying(){
+    if(herAudio && !herAudio.paused) return true;
+    for(var k in bg){ if(bg[k] && !bg[k].paused) return true; }
+    return false;
+  }
   function chime(notes){
+    if(songPlaying()) return;
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
