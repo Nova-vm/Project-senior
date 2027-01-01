@@ -124,3 +124,12 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
 - DONE: Her Songs third slot is now the Atif Aslam version of "Tera Hone Laga" (old remix file replaced, same file name).
 - DONE: Chapter 4 alarm buttons (Ring / Snooze / I'm awake) each float up a small "Good morning" pop-up that fades after ~3.5s. Randomly one of: "Good morning", "Good morning <flower/emoji>", "Good morning, Mansi <flower/emoji>". Emoji pool is in `gmEmoji` in index.html.
 - DONE: alarm pop-up pattern is fixed as "Good morning <random emoji> Mansi". Toy ring in the egg now has a small flower on top instead of the diamond. Her Songs now lists all 5 songs (Mann Mera, Saiyaara, Tera Hone Laga, Tum Se Hi, Teri Meri Prem Kahani). Owner will upload any missing files later; a missing file shows "This song file is not uploaded yet."
+
+## 13. Follow-up (2027-01-01, later)
+- DONE: Toy ring redesigned. Realistic gold band (outline, gradient, highlight, engraving, prong setting) with a WHITE flower (symbol `fl-white`) on top. The ring now sways gently (no full 360 spin) so the flower always faces the viewer. Still a toy ring, never a commitment.
+- DONE: Chapter 4 alarm pop-ups are now unique per button:
+  - Ring it -> "Good morning <random emoji> Mansi" (fixed pattern).
+  - Snooze 5 min -> random line from `snoozePop` (e.g. "Five more minutes", "Blanket wins again").
+  - I'm awake -> random line from `awakePop` (e.g. "Look who is up", "Rise and shine").
+- DONE: "Tum Se Hi" is listed in Her Songs (same song as Manali).
+- Sound rule unchanged: chime only on the opening button, never while a song plays.
