@@ -121,3 +121,5 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
 - Beeps: no tap chime after the garden/egg or any time music has been started. Rule: chimes only on the opening button; once any song has ever started, or in the garden and egg, stay silent.
 - DONE (same day): garden has 7 distinct flowers (sunflower, daisy, tulip, lavender, cosmos, cornflower, and the placeholder "Yours"); square focus box on the egg removed; tap chimes now only play on the opening button (never again afterwards); "Tera Hone Laga" removed from Her Songs list (mp3 files left in music/ for the owner to delete or replace).
 - NOTE: some uploaded file names contain `|` which Windows cannot check out. Use short lowercase names.
+- DONE: Her Songs third slot is now the Atif Aslam version of "Tera Hone Laga" (old remix file replaced, same file name).
+- DONE: Chapter 4 alarm buttons (Ring / Snooze / I'm awake) each float up a small "Good morning" pop-up that fades after ~3.5s. Randomly one of: "Good morning", "Good morning <flower/emoji>", "Good morning, Mansi <flower/emoji>". Emoji pool is in `gmEmoji` in index.html.

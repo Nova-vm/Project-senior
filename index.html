@@ -212,8 +212,12 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-
 .song-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:12px;overflow:hidden}
 .song-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blush))}
 .song-err{margin:8px 0 0;font-size:.8rem;color:var(--rose)}
+.gm{position:absolute;z-index:6;pointer-events:none;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:1.12rem;color:var(--white);
+  background:rgba(22,13,41,.88);border:1px solid var(--gold);border-radius:999px;padding:7px 16px;box-shadow:0 6px 20px rgba(233,154,191,.3);
+  animation:gmUp 3.4s ease-out forwards}
+@keyframes gmUp{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}12%{opacity:1;transform:translate(-50%,-6px) scale(1.05)}25%{transform:translate(-50%,-20px) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-150px) scale(1)}}
 /* ---------- ch4 alarm ---------- */
-.alarm{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px;border:1px solid var(--glass-line);background:rgba(0,0,0,.2);margin-bottom:20px}
+.alarm{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px;border-radius:22px;border:1px solid var(--glass-line);background:rgba(0,0,0,.2);margin-bottom:20px}
 .clock{width:170px;height:170px}
 .digital{font-family:var(--sans);font-weight:300;font-size:2.4rem;letter-spacing:.08em;color:var(--gold);font-variant-numeric:tabular-nums}
 .alarm.ring .clock{animation:shake .5s infinite}
@@ -1168,6 +1172,23 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     ln.setAttribute("transform","rotate("+(k*30)+" 100 100)");
     ticks.appendChild(ln);
   }
+  var gmEmoji = ["\uD83C\uDF38","\uD83C\uDF37","\uD83C\uDF39","\uD83C\uDF3A","\uD83C\uDF3B","\uD83C\uDF3C","\uD83D\uDC90","\u2728","\u2600\uFE0F","\uD83D\uDC96","\uD83E\uDD8B","\u2615"];
+  var gmCount = 0;
+  function goodMorning(btn){
+    if(gmCount > 5) return;
+    var pick = Math.random(), e = gmEmoji[Math.floor(Math.random()*gmEmoji.length)], t;
+    if(pick < 0.2) t = "Good morning";
+    else if(pick < 0.4) t = "Good morning " + e;
+    else t = "Good morning, Mansi " + e;
+    var ar = alarm.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    var x = br.left - ar.left + br.width/2 + (Math.random()*60-30);
+    x = Math.max(110, Math.min(ar.width-110, x));
+    var el = document.createElement("div");
+    el.className = "gm"; el.textContent = t;
+    el.style.left = x + "px"; el.style.top = (br.top - ar.top - 8) + "px";
+    alarm.appendChild(el); gmCount++;
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); gmCount--; }, 3500);
+  }
   var snoozes = 0, ringTimer = null;
   function setTime(h,m){
     digital.textContent = (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
@@ -1177,6 +1198,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
   setTime(7,0);
   function stopRing(){ alarm.classList.remove("ring"); clearInterval(ringTimer); ringTimer = null; }
   ringBtn.addEventListener("click", function(){
+    goodMorning(ringBtn);
     alarm.classList.add("ring");
     status.textContent = "Good morning, Mansi. It is 7 AM. Technically, I am on time today.";
     ringBtn.hidden = true; snoozeBtn.hidden = false; awakeBtn.hidden = false;
@@ -1185,6 +1207,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     ringTimer = setInterval(function(){ chime([784,988]); }, 2200);
   });
   snoozeBtn.addEventListener("click", function(){
+    goodMorning(snoozeBtn);
     snoozes++; stopRing();
     var m = 5*snoozes; if(m>55) m = 55;
     setTime(7,m);
@@ -1200,6 +1223,7 @@ footer{position:relative;z-index:2;text-align:center;padding:10px 20px 60px;font
     }, 1800);
   });
   awakeBtn.addEventListener("click", function(){
+    goodMorning(awakeBtn);
     stopRing(); snoozes = 0; setTime(7,0);
     status.textContent = "Good morning, Mansi. This service is free. Complaints before breakfast are not accepted.";
     snoozeBtn.hidden = true; awakeBtn.hidden = true; ringBtn.hidden = false;
