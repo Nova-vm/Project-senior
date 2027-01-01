@@ -108,3 +108,8 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
   - `herSongs[]`: `{file,title,artist,note}` builds the "Her Songs" section (id `songs`, nav note icon). Empty list = the section and its nav link are removed. Next song auto-plays; missing file shows "This song file is not uploaded yet."
   - Songs only start after a tap (iPhone rule). Owner edits only `music/songs.js` and uploads mp3 files; no change to index.html needed.
 - Still open: real favourite flower; optional doctor "Rx prescription" chapter from index_v1.html; real iPhone check of audio.
+
+## 11. Songs wired up (2027-01-01)
+- `music/` holds: tum-se-hi.mp3 (Chapter 1 Manali), teri-meri-prem-kahani.mp3 (Chapter 3 sky), and Her Songs: mann-mera.mp3, saiyaara.mp3, tera-hone-laga.mp3. Original upload names had spaces and a `|` (breaks Windows checkouts), so they were renamed to short lowercase names.
+- Artist lines in `songs.js` for Her Songs are placeholders the owner may want to correct. Add a `note` per song if wanted.
+- Verified on the published page with an emulated phone: Manali tap starts its song, the sky tap switches to the sky song, a Her Songs card pauses the background song, and tapping Manali again switches back.
