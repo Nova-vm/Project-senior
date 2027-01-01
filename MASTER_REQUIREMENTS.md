@@ -113,3 +113,11 @@ If a conversation is lost, upload this file and `index.html`. The AI should read
 - `music/` holds: tum-se-hi.mp3 (Chapter 1 Manali), teri-meri-prem-kahani.mp3 (Chapter 3 sky), and Her Songs: mann-mera.mp3, saiyaara.mp3, tera-hone-laga.mp3. Original upload names had spaces and a `|` (breaks Windows checkouts), so they were renamed to short lowercase names.
 - Artist lines in `songs.js` for Her Songs are placeholders the owner may want to correct. Add a `note` per song if wanted.
 - Verified on the published page with an emulated phone: Manali tap starts its song, the sky tap switches to the sky song, a Her Songs card pauses the background song, and tapping Manali again switches back.
+
+## 12. Owner feedback round (2027-01-01 morning) - TO DO / in progress
+- Garden: the 7 flowers must look genuinely DIFFERENT (different shapes and colours), not the same flower tinted. Last one ("Yours") stays the placeholder flower until her real favourite is confirmed.
+- Her Songs: remove "Tera Hone Laga" (owner will upload a replacement later; owner also edits `music/songs.js` himself, so always `git pull` before pushing).
+- Egg (Chapter 6): when tapped open, a square box appears. Must not. Fix.
+- Beeps: no tap chime after the garden/egg or any time music has been started. Rule: chimes only on the opening button; once any song has ever started, or in the garden and egg, stay silent.
+- DONE (same day): garden has 7 distinct flowers (sunflower, daisy, tulip, lavender, cosmos, cornflower, and the placeholder "Yours"); square focus box on the egg removed; tap chimes now only play on the opening button (never again afterwards); "Tera Hone Laga" removed from Her Songs list (mp3 files left in music/ for the owner to delete or replace).
+- NOTE: some uploaded file names contain `|` which Windows cannot check out. Use short lowercase names.

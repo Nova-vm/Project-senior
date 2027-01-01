@@ -22,7 +22,6 @@ window.SONGS_CONFIG = {
      The section hides itself if this list is empty. artist and note are optional. */
   herSongs: [
     { file: "mann-mera.mp3",      title: "Mann Mera",      artist: "From Table No. 21", note: "" },
-    { file: "saiyaara.mp3",       title: "Saiyaara",       artist: "From Saiyaara",     note: "" },
-    { file: "tera-hone-laga.mp3", title: "Tera Hone Laga", artist: "Starlite House Mix", note: "" }
+    { file: "saiyaara.mp3",       title: "Saiyaara",       artist: "From Saiyaara",     note: "" }
   ]
 };
